@@ -1,5 +1,9 @@
-compose.yml
+.git
+.gitignore
 .dockerignore
+Docs
+LICENSE
+README.md
 Dockerfile
 srcs/*
 !srcs/configs

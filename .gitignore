@@ -8,9 +8,9 @@ qemu/
 Docs/.obsidian/
 
 # Everything fetched in srcs except the rootfs skeleton and configs directories
-Docker/srcs/*
-!Docker/srcs/configs
-!Docker/srcs/rfs_skeleton
-!Docker/srcs/char_drivers
-# Everything in dsts except the .empty used to keep the directory as pullable in git clone
-Docker/dsts/*
+srcs/*
+!srcs/configs
+!srcs/rfs_skeleton
+!srcs/char_drivers
+# Everything in dsts 
+dsts/*
