@@ -144,11 +144,11 @@ static int aht10_init(struct aht10_data *data)
 	usleep_range(AHT10_CMD_DELAY, AHT10_CMD_DELAY +
 		     AHT10_DELAY_EXTRA);						// Wait for the initialization to complete (wait AT LEAST 0.35 seconds but NO MORE than 0.45 seconds for a response. usleep_range is preferred because the sleep can end at any time between the two provided microsecond ranges instead of hogging the CPU to ensure the wait time is EXACTLY the given microseconds. More info here https://docs.kernel.org/timers/delay_sleep_functions.html
 
-	res = i2c_master_recv(client, &status, 1);					// issues an i2c message requesting data, requests (1 byte) of data from i2c_client client which is stored in the buffer &status
+	res = i2c_master_recv(client, &status, 1);					// issues an i2c message requesting data, requests (1 byte) of data from i2c_client client which is stored in the buffer &status. If anything is received besides 1, return the number as a negative
 	if (res != 1)
 		return -ENODATA;
 
-	if (status & AHT10_BUSY)							// If the returned status response is 1 (i.e. status=1 AND BIT(7)=1) the sensor is busy
+	if (status & AHT10_BUSY)							// If the returned status response is 1 (i.e. status=1 AND BIT(7)=1) the sensor is busy and -1 should be returned
 		return -EBUSY;
 
 	return 0;									// The sensor is initialized
